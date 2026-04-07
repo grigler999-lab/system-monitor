@@ -13,6 +13,14 @@ def main(page: ft.Page):
     ram_text = ft.Text("RAM: 0%", color="white")
     fan_text = ft.Text("Fan: 0 RPM", color="white")
 
+    def get_temp_status(temp):
+        if temp < 40:
+            return "Systemet är svalt och stabilt."
+        elif temp < 60:
+            return "Normal temperatur."
+        else:
+            return "Hög temperatur."
+
     def update_data(e):
         temp = random.randint(25, 75)
         cpu = random.randint(10, 95)
@@ -24,12 +32,7 @@ def main(page: ft.Page):
         ram_text.value = "RAM: " + str(ram) + "%"
         fan_text.value = "Fan: " + str(fan) + " RPM"
 
-        if temp < 40:
-            status_text.value = "Systemet är svalt och stabilt."
-        elif temp < 60:
-            status_text.value = "Normal temperatur."
-        else:
-            status_text.value = "Hög temperatur."
+        status_text.value = get_temp_status(temp)
 
         page.update()
 
